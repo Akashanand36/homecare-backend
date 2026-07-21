@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prema's HomeCare Admin</title>
+  <link rel="stylesheet" href="./admin.css" />
+</head>
+<body>
+  <main class="page">
+    <section id="loginView" class="login-card">
+      <div class="brand-mark">PH</div>
+      <h1>Prema's HomeCare Admin</h1>
+      <p>Login using an email listed in <code>ADMIN_EMAILS</code>.</p>
+      <form id="loginForm">
+        <label>Email</label>
+        <input id="email" type="email" required autocomplete="email" />
+        <label>Password</label>
+        <input id="password" type="password" required autocomplete="current-password" />
+        <button type="submit">Login</button>
+      </form>
+      <p id="loginError" class="error"></p>
+    </section>
+
+    <section id="dashboardView" hidden>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ADMIN DASHBOARD</p>
+          <h1>Appointments</h1>
+        </div>
+        <div class="topbar-actions">
+          <span id="adminEmail"></span>
+          <button id="refreshButton" class="secondary">Refresh</button>
+          <button id="logoutButton" class="danger">Logout</button>
+        </div>
+      </header>
+
+      <section class="stats">
+        <article><strong id="totalCount">0</strong><span>Total</span></article>
+        <article><strong id="pendingCount">0</strong><span>Pending Approval</span></article>
+        <article><strong id="approvedCount">0</strong><span>Approved/Assigned</span></article>
+        <article><strong id="completedCount">0</strong><span>Completed</span></article>
+        <article><strong id="customerCount">0</strong><span>Registered Customers</span></article>
+        <article><strong id="newCustomerCount">0</strong><span>New Customers — 7 Days</span></article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Booking Requests</h2>
+          <select id="statusFilter">
+            <option value="">All statuses</option>
+            <option value="pending_approval">Pending approval</option>
+            <option value="approved">Approved</option>
+            <option value="staff_assigned">Staff assigned</option>
+            <option value="completed">Completed</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+        <div id="bookings" class="booking-list"></div>
+      </section>
+
+      <section class="panel">
+  <div class="panel-head customer-panel-head">
+    <div>
+      <h2>Registered Customers</h2>
+
+      <p class="panel-description">
+        Customer accounts registered through the mobile app.
+      </p>
+    </div>
+
+    <div class="customer-tools">
+      <input
+        id="customerSearch"
+        type="search"
+        placeholder="Search name, email or phone"
+      />
+
+      <button
+        id="refreshCustomersButton"
+        class="secondary"
+        type="button"
+      >
+        Refresh Customers
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="customers"
+    class="booking-list"
+  ></div>
+</section>
+
+      <section class="panel">
+        <h2>Create Offer or Announcement</h2>
+        <form id="offerForm" class="grid-form">
+          <input name="titleEn" placeholder="English title" required />
+          <input name="titleTa" placeholder="Tamil title" />
+          <textarea name="descriptionEn" placeholder="English description" required></textarea>
+          <textarea name="descriptionTa" placeholder="Tamil description"></textarea>
+          <input name="couponCode" placeholder="Coupon code (optional)" />
+          <label>Starts <input name="startsAt" type="datetime-local" required /></label>
+          <label>Expires <input name="expiresAt" type="datetime-local" required /></label>
+          <button type="submit">Publish Offer</button>
+        </form>
+        <p id="offerMessage"></p>
+      </section>
+    </section>
+  </main>
+
+  <script src="./admin-config.js"></script>
+  <script type="module" src="./admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #12343b;
+  background: #f4fbfa;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; border: 0; border-radius: 12px; padding: 11px 15px; font-weight: 800; background: #087f8c; color: white; }
+button.secondary { background: #e5f3f1; color: #12343b; }
+button.danger { background: #c0392b; }
+button.small { padding: 8px 10px; font-size: 13px; }
+.page { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 34px 0 60px; }
+.login-card { width: min(430px, 100%); margin: 8vh auto 0; padding: 28px; background: white; border: 1px solid #d8e9e7; border-radius: 24px; box-shadow: 0 16px 40px rgba(18,52,59,.08); }
+.brand-mark { width: 70px; height: 70px; border-radius: 22px; display: grid; place-items: center; background: #087f8c; color: white; font-size: 25px; font-weight: 900; }
+h1, h2, p { margin-top: 0; }
+label { display: grid; gap: 6px; margin: 14px 0 6px; font-weight: 700; }
+input, textarea, select { width: 100%; border: 1px solid #d8e9e7; border-radius: 12px; background: white; color: #12343b; padding: 12px; }
+textarea { min-height: 110px; resize: vertical; }
+.login-card button { width: 100%; margin-top: 18px; }
+.error { color: #c0392b; margin-top: 14px; }
+.topbar { display: flex; justify-content: space-between; gap: 20px; align-items: center; margin-bottom: 22px; }
+.eyebrow { color: #087f8c; font-weight: 900; letter-spacing: .14em; font-size: 12px; margin-bottom: 6px; }
+.topbar h1 { margin: 0; font-size: 34px; }
+.topbar-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+.stats article { background: white; border: 1px solid #d8e9e7; border-radius: 18px; padding: 18px; display: grid; gap: 6px; }
+.stats strong { font-size: 30px; }
+.stats span { color: #667b80; font-weight: 700; }
+.panel { background: white; border: 1px solid #d8e9e7; border-radius: 22px; padding: 20px; margin-bottom: 20px; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+.panel-head select { width: auto; min-width: 190px; }
+.booking-list { display: grid; gap: 14px; }
+.booking-card { border: 1px solid #d8e9e7; border-radius: 18px; padding: 16px; }
+.booking-card .head { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; }
+.booking-card h3 { margin: 0 0 6px; }
+.status { display: inline-flex; padding: 7px 10px; border-radius: 999px; font-size: 12px; font-weight: 900; background: #e5f3f1; color: #087f8c; }
+.meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
+.meta div { background: #f4fbfa; border-radius: 12px; padding: 10px; }
+.meta small { display: block; color: #667b80; margin-bottom: 4px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.grid-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid-form textarea { min-height: 100px; }
+.grid-form button { align-self: end; min-height: 48px; }
+code { background: #eef6f5; padding: 2px 6px; border-radius: 6px; }
+@media (max-width: 800px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+  .topbar, .panel-head { align-items: flex-start; flex-direction: column; }
+  .topbar-actions { justify-content: flex-start; }
+  .meta { grid-template-columns: 1fr; }
+  .grid-form { grid-template-columns: 1fr; }
+}
+
+.customer-panel-head {
+  align-items: flex-start;
+}
+
+.panel-description {
+  margin-bottom: 0;
+  color: #667b80;
+}
+
+.customer-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.customer-tools input {
+  width: 280px;
+}
+
+.customer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.status.new-customer {
+  background: #e7f7ed;
+  color: #16783c;
+}
+
+.status.disabled-customer {
+  background: #fdecea;
+  color: #b42e21;
+}
+
+.uid-text {
+  word-break: break-all;
+  font-size: 12px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (max-width: 800px) {
+  .customer-tools {
+    width: 100%;
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .customer-tools input {
+    width: 100%;
+  }
+
+  .customer-tools button {
+    width: 100%;
+  }
+
+  .customer-badges {
+    justify-content: flex-start;
+  }
+}
