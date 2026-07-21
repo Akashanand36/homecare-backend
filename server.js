@@ -51,6 +51,9 @@ app.use(
 
 app.use(express.static(path.join(__dirname, "public")));
 
+app.get("/", (req, res) => {
+  res.redirect("/admin.html");
+});
 app.get("/health", (req, res) => {
   res.json({ ok: true, service: "Prema HomeCare API", time: new Date().toISOString() });
 });
