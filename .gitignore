@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Private environment variables
+.env
+.env.*
+!.env.example
+
+# Firebase private credentials
+*firebase-adminsdk*.json
+serviceAccountKey*.json
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+coverage/
+.DS_Store
+Thumbs.db

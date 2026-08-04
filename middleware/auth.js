@@ -1,34 +1,107 @@
-const { adminAuth } = require("../config/firebaseAdmin");
+const {
+  adminAuth,
+} = require("../config/firebaseAdmin");
 
-async function requireAuth(req, res, next) {
+async function requireAuth(
+  req,
+  res,
+  next
+) {
   try {
-    const header = req.headers.authorization || "";
-    const match = header.match(/^Bearer\s+(.+)$/i);
+    const authorizationHeader =
+      String(
+        req.headers.authorization || ""
+      ).trim();
 
-    if (!match) {
-      return res.status(401).json({ message: "Authentication required" });
+    const match =
+      authorizationHeader.match(
+        /^Bearer\s+(.+)$/i
+      );
+
+    if (!match?.[1]) {
+      return res.status(401).json({
+        message:
+          "Authentication required",
+      });
     }
 
-    req.user = await adminAuth.verifyIdToken(match[1]);
+    const idToken = match[1].trim();
+
+    /*
+     * The second parameter enables revoked-token
+     * checking. Deleted and disabled user sessions
+     * will also be rejected.
+     */
+    const decodedToken =
+      await adminAuth.verifyIdToken(
+        idToken,
+        true
+      );
+
+    req.user = decodedToken;
+
     return next();
   } catch (error) {
-    return res.status(401).json({ message: "Invalid or expired login" });
+    console.warn(
+      "Authentication rejected:",
+      error?.code || "unknown"
+    );
+
+    return res.status(401).json({
+      message:
+        "Invalid or expired login",
+    });
   }
 }
 
-function requireAdmin(req, res, next) {
-  const allowedEmails = (process.env.ADMIN_EMAILS || "")
+function requireAdmin(
+  req,
+  res,
+  next
+) {
+  if (!req.user) {
+    return res.status(401).json({
+      message:
+        "Authentication required",
+    });
+  }
+
+  const allowedEmails = String(
+    process.env.ADMIN_EMAILS || ""
+  )
     .split(",")
-    .map((email) => email.trim().toLowerCase())
+    .map((email) =>
+      email.trim().toLowerCase()
+    )
     .filter(Boolean);
 
-  const email = String(req.user?.email || "").toLowerCase();
+  const userEmail = String(
+    req.user.email || ""
+  )
+    .trim()
+    .toLowerCase();
 
-  if (req.user?.admin === true || allowedEmails.includes(email)) {
+  const hasAdminClaim =
+    req.user.admin === true;
+
+  const hasAllowedEmail =
+    userEmail.length > 0 &&
+    allowedEmails.includes(userEmail);
+
+  if (
+    hasAdminClaim ||
+    hasAllowedEmail
+  ) {
     return next();
   }
 
-  return res.status(403).json({ message: "Admin access required" });
+  return res.status(403).json({
+    message:
+      "Admin access required",
+  });
 }
 
-module.exports = { requireAuth, requireAdmin };
+module.exports = {
+  requireAuth,
+  requireAdmin,
+};
